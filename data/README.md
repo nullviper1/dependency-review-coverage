@@ -27,7 +27,7 @@ The prompt generator uses only the coordinate, task kind, source, version, cutof
 
 - signed.csv contains one local verification measurement per prompt and receipt condition. Labels are actual verifier responses. No private keys are serialized.
 - contracts.csv counts native evidence checks by modeled fixture. All contextual trust and history attributes in these fixtures are artificial, including the synthetic digest. No real-world attestation has been inferred from this check.
-- predicates.csv records 100 elapsed times in nanoseconds per block, CPU nanoseconds and elapsed wall nanoseconds for the block, and post-block RSS in bytes. Every policy sees the same randomized inputs. RSS is a process sample and cannot be attributed to one function.
+- predicates.csv records 100 elapsed times in nanoseconds per condition-specific block, CPU nanoseconds and elapsed wall nanoseconds for the block, and post-block RSS in bytes. Every policy sees the same randomized inputs. RSS is a process sample and cannot be attributed to one function.
 - manifest.json records the ordered sample hash, source and lookup commitments, exclusion counters, and lookup time range. These commitments facilitate audit of a matching cache. They do not make the changing public registry into an immutable snapshot.
 
 The original study measurements and derived tables are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent the author holds rights. Credit Adhitya (nullviper1), cite the release, identify modifications and credit the original sources above. Upstream terms remain applicable.
