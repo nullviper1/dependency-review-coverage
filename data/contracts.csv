@@ -1,0 +1,9 @@
+cohort,fixture,reasons,n
+NPM,builder,builder_mismatch,500
+NPM,complete,clear,500
+NPM,future,snapshot_future,500
+NPM,incomplete,provenance_unknown,500
+PYPI,builder,builder_mismatch,500
+PYPI,complete,clear,500
+PYPI,future,snapshot_future,500
+PYPI,incomplete,provenance_unknown,500

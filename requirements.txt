@@ -1,0 +1,5 @@
+# Only for refreshing source snapshots and repeating measurements.
+packaging==26.4
+psutil==7.2.2
+cryptography==51.0.1
+pydantic==2.14.4
