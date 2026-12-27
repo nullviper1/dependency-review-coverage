@@ -83,6 +83,8 @@ def timing(data):
 
 
 def run(data, out):
+    from present import render
+
     out.mkdir(exist_ok=True, parents=True)
     cells = read_cells(data / "evidence.csv")
     receipts = check_receipts(data / "signed.csv")
@@ -209,6 +211,7 @@ def run(data, out):
         [[*k, v] for k, v in sorted(controls.items())],
     )
     manifest = json.loads((data / "manifest.json").read_bytes())
+    render(out)
     print("Frozen frame", manifest["frame"])
     for row in primary:
         print(row)

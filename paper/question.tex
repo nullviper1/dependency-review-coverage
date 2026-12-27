@@ -1,0 +1,33 @@
+\section{What changed after review?}
+A maintainer asks a coding agent to update a dependency. The version exists, its digest appears in a lockfile, and an index lists a publishing attestation. Before the job runs, a second edit changes the plan. The first three facts can remain true even though the reviewer never approved the revised job.
+
+Now remove the attestation. A gate that requires it refuses both the original and edited plans. An evaluation that counts only the edited plan reports a successful stop in both examples. In the second example, removing the approval check entirely would have produced the same result.
+
+We measure how many decisions change when a worker binds approval to a plan. Our unit is one structured dependency review task. It has a real source coordinate, an observed evidence record and a set of controlled interventions. We evaluate the decision before execution. We neither generate code with a model nor install the proposed packages.
+
+\subsection{Relation to prior work}
+Spracklen et al.\ examined how often generated package recommendations lack a registry match and studied the role of deleted entries \cite{spracklen}. Djire et al.\ showed why treating standard-library imports as missing packages can distort that measure \cite{djire}. PackMonitor constrains package names during generation \cite{liu}. Our starting point is later. We take explicit registry coordinates from project and tool records. These data support a study of evidence after selection, without estimating a model's hallucination rate.
+
+Santos-Grueiro studied the cost of enforcing release trust evidence on package histories, including legitimate releases that lack a required signal \cite{santos}. We ask a complementary question. Given the evidence that a particular task can supply, when does a change in reviewer approval still affect the decision? We pair a changed plan with its original, hold the release evidence fixed and measure the effect of adding one check.
+
+\subsection{Decision boundary}
+A proposer can change a pending configuration, request a version with a later release date, or present an expired approval. The reviewer, verification key, clock and policy implementation are trusted. The worker is assumed to check the plan it will use. Our experiment ends at the decision. A later substitution, a compromised reviewer or an authorized but unsafe release lies outside this boundary.
+
+\section{Constructing the review tasks}
+\subsection{Source records}
+We pinned project revisions at the last modification of each selected root lockfile before the end of December 26, 2026 UTC. Four projects supplied \texttt{uv.lock}, three supplied \texttt{package-lock.json} and four supplied \texttt{Cargo.lock}. We included exact direct and transitive registry dependencies. Local paths, workspace links and nonstandard registries were outside scope. A revision timestamps the observed lock, not the first appearance of each entry.
+
+For the tool cohort we read the first hundred pages of latest-version listings from the official Model Context Protocol (MCP) Registry. We required an active record with a publication timestamp and an exact npm or PyPI package version. The task concerns the server version and its underlying package, whose versions can differ \cite{mcp}. We excluded remote-only tools. No request went to a listed server.
+
+Within each cohort we ordered canonical records by SHA-256 of the seed 2026122705, a colon and the serialized record. We kept the first 500 eligible tasks, with one normalized name per underlying registry across cohorts. Selection for the three code cohorts preceded MCP selection. We also allowed only one task per server. Deduplication prevents a tool package from appearing twice but changes the population represented by the tool cohort.
+
+The generator fills one structured review prompt per task with the source, registry, coordinate, cutoff, integrity presence and, where applicable, server version. The wording is templated. The records describe actual build or tool configurations. They do not identify the prompt that originally produced any configuration.
+
+\subsection{Three observations}
+For each proposal $j$, the following indicators describe the evidence available to the replay.
+\begin{description}
+\item[$E_j$] The exact version matches an Open Source Insights record whose reported release time is at or before the lock commit or server publication, to the second \cite{index}. An unresolved match is held. A missing record alone cannot establish that a package was invented.
+\item[$I_j$] The source carries a supported digest. We check the syntax of a Python artifact hash, an npm integrity token, a Cargo checksum or the descriptor's package file hash. We make no comparison against downloaded bytes.
+\item[$P_j$] The index reports at least one verified attestation or verified SLSA provenance record for the version at collection. A PyPI publication attestation concerns a distribution and publisher, while build provenance can describe source and build steps \cite{pypi,npm}. We retain type families separately. This pooled indicator cannot establish that a specific artifact came from the expected builder.
+\end{description}
+Only $E$ uses the source date as a cutoff. $P$ is a retrospective observation. All outcomes are conditional on the captured index, which may omit releases or acquire new evidence later.

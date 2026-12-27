@@ -1,0 +1,24 @@
+\section{Attributing a hold}
+Let $B_j$ be the decision of the evidence checks alone and $A_j$ the validity of the reviewer's receipt for the presented plan. A value of one means permit. We compare $B_j$ with $B_j A_j$ on identical inputs. A hold is attributable to approval only when the former permits and the latter refuses.
+
+\begin{equation}
+M(B)=\sum_{j=1}^{n}\left(B_j-B_j A_j\right).
+\end{equation}
+
+For the changed-plan condition, every receipt covers the old plan. If all such receipts fail verification, $M(B)=\sum_j B_j$. Adding a mandatory attestation indicator upstream therefore changes the count attributable to approval by
+\begin{equation}
+D = M(EI)-M(EIP)=\sum_{j=1}^{n} E_j I_j(1-P_j).
+\end{equation}
+
+This is a counting identity. The empirical question is how much mass each cohort puts in that cell. A large $D$ means many decisions would already be held by the attestation rule. It does not establish that either policy prevents more malicious installations.
+
+A fresh receipt for the revised plan has $A_j=1$. The number still held is $n-\sum_j B_j$. For the strict evidence rule this equals $n-M(EIP)$ under the changed-plan premise. This makes the recovery burden a second way to audit the counting, rather than an independent estimate of a security effect.
+
+\subsection{Replay and checks}
+We used the receipt verifier in Agent Package Firewall \cite{firewall}. An ephemeral local key signs a digest of the structured task and a companion revision. We submit the original plan, change the companion revision, try the original receipt at its expiry boundary, restore the original plan within its lifetime, and issue a fresh receipt for the revision. These are separate controls. We do not repeatedly redeem one live receipt.
+
+For each task we also assign a modeled future date, withhold date and attestation evidence, supply a missing digest, or assume complete evidence. The last two cases use valid approval. They estimate the maximum benefit of obtaining evidence, without measuring how often retrieval succeeds. No reviewer override is assumed.
+
+The oracle labels a changed or expired approval and a proposal predating release as forbidden. The remaining conditions represent intended work. A hold on intended work measures friction under that intent label. It may still be the correct decision under an organization's policy. We report the two denominators separately. A matched pair contributes one task to each condition.
+
+We compute the primary contrast per cohort. Replacing every unresolved date with a timely release while leaving all other facts fixed gives an upper bound on $D$ for that source of uncertainty. A known later date remains later. To assess concentration we remove one project or MCP publisher namespace at a time and recompute $D/n$. The resulting range is descriptive. The sampling frame does not support population confidence intervals.

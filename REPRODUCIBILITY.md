@@ -7,15 +7,17 @@ Use CPython 3.12 from the repository root. No third-party package, network opera
 ```sh
 python scripts/reproduce_paper.py
 python -m unittest discover -s tests
+python verify_checksums.py
 ```
 
 The first command reads anonymous evidence cells, signed decisions, native controls and original timings. SQL tests recompute the primary contrast directly from the evidence counts, independent of the Python policy evaluator. Rerunning the analysis uses measured timing records. Remeasuring latencies gives different numbers.
 
 ## Independent refresh
 
-The optional refresh uses a new cache outside the repository. Read [the source and licensing notes](data/README.md) first. The original run used CPython 3.12.16 on Windows 11, AMD64 family 23 model 96. Use an isolated environment with the versions in requirements.txt. Export the trusted engine at its exact revision to a separate directory. Only the local receipt and evidence library is needed. Never install dependencies named in the sampled tasks. The following example uses a POSIX shell.
+The optional refresh uses a new cache outside the repository. Read [the source and licensing notes](data/README.md) first. The original run used CPython 3.12.16 on Windows 11, AMD64 family 23 model 96. Use an isolated CPython 3.12 environment. The optional measurement stack is pinned in requirements.txt with distribution hashes in requirements.lock. Export the trusted engine at its exact revision to a separate directory. Only the local receipt and evidence library is needed. Never install dependencies named in the sampled tasks. The following example uses a POSIX shell.
 
 ```sh
+python -m pip install --require-hashes -r requirements.lock
 git clone --no-checkout https://github.com/nullviper1/agent-pkg-firewall.git ../reference
 git -C ../reference checkout --detach 9296b6c5c92ab37c358e4afbcf09d32ad5e21ba6
 python scripts/collect_frame.py ../cache
