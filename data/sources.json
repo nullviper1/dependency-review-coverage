@@ -1,0 +1,79 @@
+[
+  {
+    "repo": "PrefectHQ/prefect",
+    "file": "uv.lock",
+    "license": "Apache-2.0",
+    "sha": "d9846e68b33328b40ba8126ff200794d45d9fb72",
+    "time": "2026-12-22T14:45:48.0000000Z"
+  },
+  {
+    "repo": "streamlit/streamlit",
+    "file": "uv.lock",
+    "license": "Apache-2.0",
+    "sha": "c3f3cc49b402dd5f4140cbaa6a4b2d2d017c5472",
+    "time": "2026-12-26T08:49:49.0000000Z"
+  },
+  {
+    "repo": "huggingface/lerobot",
+    "file": "uv.lock",
+    "license": "Apache-2.0",
+    "sha": "caf8e96a1fdb765b0af1ea99a17818788ce79bfa",
+    "time": "2026-12-16T12:33:18.0000000Z"
+  },
+  {
+    "repo": "apache/airflow",
+    "file": "uv.lock",
+    "license": "Apache-2.0",
+    "sha": "436ebde4a34faec521481aaf7e8cec9b258c92a3",
+    "time": "2026-12-24T07:16:00.0000000Z"
+  },
+  {
+    "repo": "node-red/node-red",
+    "file": "package-lock.json",
+    "license": "Apache-2.0",
+    "sha": "80c8b9ddcfa56d36bdedeae46d7d3a810541c11b",
+    "time": "2026-12-18T10:52:56.0000000Z"
+  },
+  {
+    "repo": "APIs-guru/graphql-voyager",
+    "file": "package-lock.json",
+    "license": "MIT",
+    "sha": "656b8ddb4e7bec958d7300e2d737f632c7b5ba30",
+    "time": "2026-01-29T19:52:56.0000000Z"
+  },
+  {
+    "repo": "mochajs/mocha",
+    "file": "package-lock.json",
+    "license": "MIT",
+    "sha": "2276e75ae24b99718bf0ef639442d705f05cbbb2",
+    "time": "2026-12-21T18:57:10.0000000Z"
+  },
+  {
+    "repo": "astral-sh/uv",
+    "file": "Cargo.lock",
+    "license": "Apache-2.0",
+    "sha": "d5eb95d9c803cde0f228de4476f3546642a6fc32",
+    "time": "2026-12-22T17:58:54.0000000Z"
+  },
+  {
+    "repo": "denoland/deno",
+    "file": "Cargo.lock",
+    "license": "MIT",
+    "sha": "1765cc7e12d0fc7a8a6c4f13196ac36cacf86d9c",
+    "time": "2026-12-22T11:51:15.0000000Z"
+  },
+  {
+    "repo": "tauri-apps/tauri",
+    "file": "Cargo.lock",
+    "license": "Apache-2.0",
+    "sha": "c625efc9fa57c6f7796eab1e7593f598246d9b05",
+    "time": "2026-12-21T10:17:52.0000000Z"
+  },
+  {
+    "repo": "rust-lang/rust",
+    "file": "Cargo.lock",
+    "license": "Apache-2.0",
+    "sha": "a1b1e79af56857f9ff59e74b562e285a07733714",
+    "time": "2026-12-24T16:19:21.0000000Z"
+  }
+]
