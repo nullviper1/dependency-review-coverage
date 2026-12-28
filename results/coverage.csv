@@ -1,0 +1,5 @@
+cohort,tasks,not_indexed,undated,different_key,future,E,I,P,EI,EP,EIP
+PYPI,500,0,1,0,0,499,500,203,499,203,203
+NPM,500,0,0,0,0,500,500,86,500,86,86
+CARGO,500,0,0,0,0,500,500,0,500,0,0
+MCP,500,0,0,0,0,500,0,129,0,129,0

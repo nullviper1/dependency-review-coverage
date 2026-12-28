@@ -1,0 +1,10 @@
+cohort,verified_families,n
+PYPI,none,297
+PYPI,publish,203
+NPM,legacy+slsa1,86
+NPM,none,414
+CARGO,none,500
+MCP,legacy+slsa02,1
+MCP,legacy+slsa1,96
+MCP,none,371
+MCP,publish,32

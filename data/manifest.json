@@ -1,0 +1,26 @@
+{
+  "algorithm": "sha256",
+  "first_lookup": "2026-12-27T17:40:39.266143+00:00",
+  "frame": "41ff892de4ce04351099448cf0fb15d7af042a407a572c53fd0038f764280059",
+  "frame_counts": {
+    "CARGO_skipped_duplicate_before_quota": 109,
+    "MCP_skipped_duplicate_before_quota": 12,
+    "NPM_skipped_duplicate_before_quota": 140,
+    "PYPI_skipped_duplicate_before_quota": 91,
+    "cargo_source": 329,
+    "lock_candidates": 7810,
+    "mcp_candidates": 643,
+    "mcp_no_coordinate": 9242,
+    "mcp_pages": 100,
+    "mcp_status": 131,
+    "npm_source_or_alias": 155,
+    "python_source": 151
+  },
+  "frame_responses": "4ea18a94bcfcde55349b6adff925a665ab6b69c16f0b673b0bb2438a5abcb7c2",
+  "last_lookup": "2026-12-28T08:15:19.648979+00:00",
+  "lookups_by_utc_day": {
+    "2026-12-27": 1926,
+    "2026-12-28": 74
+  },
+  "version_responses": "96592251e41d0fdea4b70e771a208d1acbd06842105f79ded518f953c2dc6e19"
+}

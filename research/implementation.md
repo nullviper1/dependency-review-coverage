@@ -9,3 +9,9 @@ For feasibility and privacy the anonymous replay records contain combinations of
 ### Timing detail recorded before the predicate benchmark
 
 To avoid mixing the benchmark cases in the cost comparison, approved and changed tasks use separate, shuffled 100-call blocks. Randomization applies within each condition and across blocks. The timing_by_condition.csv table also separates the five signed verification conditions using their retained individual measurements. The overall timing file describes the balanced benchmark mix only. Each error count remains specific to one condition and cohort.
+
+### Collection and analysis record
+
+The lookup process paused after 1,926 successful responses on 27 December 2026 UTC. After checking the cache digests, we resumed with the last 74 records on 28 December. We kept the original order, quotas, prompt set and evidence definitions. The daily counts and response commitments are in [the manifest](../data/manifest.json). Reaggregating the original cache to include daily counts reproduced the same evidence file byte for byte. The observation window spans both days. The analysis uses the individual lookup times, without assuming a simultaneous snapshot.
+
+The gap and residual holds were specified before collection. Filling a missing digest was an additional sensitivity exercise after observing the descriptor format. The example of leaving out graphql-voyager illustrates the prespecified project omission analysis. It was selected after seeing the counts. We make no registry ranking or claim about maliciousness.

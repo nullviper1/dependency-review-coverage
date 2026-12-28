@@ -115,6 +115,7 @@ def run(folder, out):
                 ]
             )
         ),
+        "lookups_by_utc_day": dict(Counter(r["stamp"][:10] for r in obs)),
         "first_lookup": min(r["stamp"] for r in obs),
         "last_lookup": max(r["stamp"] for r in obs),
         "frame_counts": json.loads((folder / "counts.json").read_bytes()),

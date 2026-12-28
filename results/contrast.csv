@@ -1,0 +1,5 @@
+cohort,tasks,additional_EI,additional_EIP,gap,gap_pct,optimistic_gap_pct,omit_min_pct,omit_max_pct,residual_holds
+PYPI,500,499,203,296,59.20,59.40,56.89,60.74,297
+NPM,500,500,86,414,82.80,82.80,77.63,85.00,414
+CARGO,500,500,0,500,100.00,100.00,100.00,100.00,500
+MCP,500,0,0,0,0.00,0.00,0.00,0.00,500

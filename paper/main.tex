@@ -1,0 +1,168 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{booktabs,amsmath,url,tikz}
+\makeatletter\let\rawinput\@@input\makeatother
+\usepackage[hidelinks]{hyperref}
+\rawinput ../results/numbers.tex
+\newcommand{\rowsfrom}[1]{\rawinput ../results/#1.tex }
+\newcommand{\tighttable}{\centering\footnotesize\setlength{\tabcolsep}{3.7pt}\renewcommand{\arraystretch}{1.12}}
+\title{\LARGE From Hallucinated Dependencies to Verified Execution\\
+\large Measuring Provenance Enforcement in Autonomous Coding Agents}
+\author{\IEEEauthorblockN{Adhitya (nullviper1)}\IEEEauthorblockA{Independent preprint \quad$\cdot$\quad December 2026}}
+\begin{document}
+\maketitle
+\setlength{\intextsep}{7pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
+\setlength{\floatsep}{7pt plus 1pt minus 1pt}
+\begin{abstract}
+A worker that refuses a changed installation plan may have refused the approved plan too. To isolate the effect of approval, we replay \studyTaskCount{} dependency review tasks derived from locked builds and tool descriptors. With a dated release and a source digest required, binding approval to the plan changes \studyLockChange{} decisions. Requiring an indexed attestation as well reduces that count to \studyStrictChange{}. The strict policy holds \studyHeldAfter{} tasks even after fresh approval. Two cohorts with no incremental approval effect have different constraints. The sampled crates.io locks carry digests but lack the indexed attestation signal. The sampled MCP descriptors lack a supported digest even where an attestation is listed. We measure evidence coverage and controlled decisions before execution. We make no estimate of how often a model invents a dependency.
+\end{abstract}
+\input{question.tex}
+\input{estimator.tex}
+\section{Results}
+\subsection{Which evidence is present?}
+We retrieved exact release metadata on December 27 and 28, 2026 UTC, resuming the same sample after an interruption. All keys matched. One PyPI record lacked a publication time. No dated record placed the package after the source anchor. The future-release condition below is therefore entirely modeled.
+
+\begin{table}[ht]
+\caption{Observed evidence per 500 tasks. Juxtaposition means that all listed checks passed.}\label{tab:coverage}
+\tighttable
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Source & $E$ & $I$ & $P$ & $EI$ & $EP$ & $EIP$\\
+\midrule
+\rowsfrom{matrix}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:coverage} shows a difference between the presence of a signal and the ability to act on it. For the locked builds, every attested version also has a source digest. In the tool cohort, \studyDigestHelp{} versions have an attestation signal, yet none has a supported digest in the descriptor. Of those signals, 32 are publication attestations and 97 include a SLSA predicate. Multiple index representations of the same evidence count once per version.
+
+\subsection{Which check changes the decision?}
+The signed verifier returned a match on every original, restored and freshly authorized plan, drift on every changed plan and expiry at every expiry boundary. This establishes the premise of (2) for this replay.
+
+\begin{table}[ht]
+\caption{Additional changed-plan holds due to approval, their difference and holds left after reapproval under $EIPA$.}\label{tab:binding}
+\tighttable
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Source & $M(EI)$ & $M(EIP)$ & $D$ & $D/n$ (\%) & Left\\
+\midrule
+\rowsfrom{binding}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The predicted positive difference holds in all three lock cohorts. It fails in the MCP cohort (Table~\ref{tab:binding}). In that cohort $EI$ has already held every task. In crates.io the entire change comes from $P$. The same zero in the strict column has two different explanations.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw[line width=.7pt] (0,0)--(8.25,0) (0,-2.5)--(8.25,-2.5);
+\node[anchor=west] at (0,-.3) {\textbf{Record presented}};
+\foreach \x/\h in {4.3/E,5.32/I,6.34/P,7.55/A}{\node at (\x,-.3) {$\h$};}
+\draw (0,-.58)--(8.25,-.58);
+\node[anchor=west] at (0,-.92) {Lock with signal};
+\node[anchor=west] at (0,-1.53) {Lock without signal};
+\node[anchor=west] at (0,-2.14) {Tool with signal};
+\foreach \y/\x in {-.92/7.55,-1.53/6.34,-2.14/5.32}{
+\draw (4.3,\y)--(\x,\y);
+\fill (4.3,\y) circle (1.7pt);
+\draw[fill=white,line width=.85pt] (\x-.088,\y-.088) rectangle (\x+.088,\y+.088);}
+\foreach \y in {-.92,-1.53}{\fill (5.32,\y) circle (1.7pt);}
+\fill (6.34,-.92) circle (1.7pt);
+\end{tikzpicture}
+\caption{First refusal in a fixed check order. Each example has a timely release and a changed plan. A dot marks a pass and the open square marks the first hold. Only the top decision changes if the approval check is removed.}\label{fig:cases}
+\end{figure}
+
+For example, consider a tool record in the bottom row of Fig.~\ref{fig:cases}. Asking for approval again leaves the missing digest unresolved. Adding a digest would move the decision to the approval check. Now the difference between a fresh receipt and a stale one matters. The order of checks affects the first reason reported. The paired permit difference is independent of evaluation order.
+
+\begin{table}[ht]
+\caption{Sensitivity of $D/n$ in percent. Optimistic resolves unknown dates. Low and high omit one source group at a time.}\label{tab:sens}
+\tighttable
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Source & Observed & Optimistic & Low & High\\
+\midrule
+\rowsfrom{robustness}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Removing a project changes the size of the gap without reversing the finding in any lock cohort (Table~\ref{tab:sens}). For example, graphql-voyager contributes 185 of the 414 npm cases. Removing it leaves 229 among 295 tasks. The contrast stays positive even though this one lock accounts for a large share of the count.
+
+\subsection{Errors against the control labels}
+Table~\ref{tab:intent} gives each cohort equal weight. A drift permit is a false negative for unauthorized change. An approved hold is a false positive against the task's intent. For instance, $EIP$ alone permits every changed plan that passes its evidence checks. It also holds every approved plan with a gap. Counting all drift refusals as detections would credit it for recognizing changes it never examined.
+
+\begin{table}[ht]
+\caption{Separate controls, \studyTaskCount{} tasks per column condition. Drift, future and expired count forbidden permits. Held counts approved tasks refused. Open permits unconditionally.}\label{tab:intent}
+\tighttable
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Rule & Drift & \% & Held & \% & Future & Expired\\
+\midrule
+\rowsfrom{decisions}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Approval alone permits every fictitious future release given a matching receipt. Date checks reject all such cases. When both date and attestation evidence are withheld from intended tasks, $EIPA$ holds every one. These controls separate an absent record from a known policy violation even when both produce the same refusal.
+
+\subsection{What clears a hold?}
+Reapproval leaves some approved work held in every cohort, consistent with the second prediction. Restoring the reviewed plan and issuing a new receipt have the same yield. Under the strict rule, \studyHeldAfter{} holds remain. Supplying a missing digest increases permits by \studyDigestHelp{}, all in the tool cohort (Table~\ref{tab:recovery}). The last column assumes that every missing fact can be established. It is a logical upper bound.
+
+\begin{table}[ht]
+\caption{Permits under $EIPA$ per 500 tasks. New uses a fresh receipt. Digest adds a digest where absent. Full assumes all evidence.}\label{tab:recovery}
+\tighttable
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Source & Drift & Restored & New & Digest & Full\\
+\midrule
+\rowsfrom{recovery}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Native controls and cost}
+We separately submitted \studyContractCount{} modeled evidence fixtures to the firewall's native npm and PyPI checks. For both registries the complete fixtures cleared. A changed builder, later snapshot and missing provenance each produced its corresponding reason. These fixtures test the meaning of the interface. The replay implements its own evidence rules, including the crates.io and MCP adapters.
+
+\begin{table}[ht]
+\caption{Local call cost. Times and mean process CPU per call in ns. RSS is maximum sampled process memory in MiB.}\label{tab:time}
+\tighttable\setlength{\tabcolsep}{1.4pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Rule & p50 & p95 & p99 & CPU & RSS & Calls/s\\
+\midrule
+\rowsfrom{overhead}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:time} separates predicate evaluation on precomputed flags from \studySignedCount{} actual receipt verifications. The first includes equal approved and changed cases. The second gives equal weight to all five receipt conditions. We use nearest-rank percentiles on a shared Windows 11 AMD64 host running CPython 3.12.16. The single-call clock resolves the short operations coarsely. Zero CPU values reflect process timer granularity. Small differences among predicate rows should not guide deployment.
+
+The signed timing excludes key generation and signing. Predicate throughput includes loop overhead, while signed throughput uses summed verification time. Neither includes network delay, a human review or artifact retrieval. No model was called and no tokens were billed. Token and dollar savings relative to a model workflow are unmeasured.
+\section{Threats to Validity \& Failure Modes}
+The projects were chosen for lock format and availability. Their release practices are not representative of entire registries. Tool records come from a prefix of a moving index. Requiring exact package versions excludes floating references and remote-only services. One name per registry also underweights common libraries. The fixed corpus contains real coordinates but no direct evidence of what agents recommend in production.
+
+We counted syntax and index flags. A listed digest can belong to the wrong distribution. An attestation may identify an unexpected workflow or describe a different file in the release. A publisher change can leave all of our binary indicators intact. Even complete evidence can describe an unsafe artifact. In particular, an honest signature on the wrong reviewed plan offers no protection against a mistaken reviewer.
+
+Missing history and later additions to an index can change the apparent coverage. An index collected later might identify additional attestations. If a newly documented version already passed $EI$, it would reduce $D$ by one. The same addition to an MCP record with no digest could not move the strict decision. This asymmetry follows from (2) and limits comparisons between source formats.
+
+The receipt checks used local test identities and a modeled companion revision. They exercised neither repository controls nor the installer's final consumption of a receipt. The modeled review times differ within the valid interval. We did not measure concurrent requests, revocation or the cost of a reviewer obtaining evidence. No proposed task executed. The counts cannot estimate how many compromises an installation service would prevent.
+
+\section{Reproduction}
+In the \href{https://github.com/nullviper1/dependency-review-coverage}{study repository}, use CPython 3.12 to run
+\par\smallskip\noindent\texttt{python scripts/reproduce\_paper.py}\par\smallskip\noindent The script regenerates tables from anonymous evidence counts and local timing records. A second calculation uses SQL to count the rows satisfying $EI(1-P)$ directly, with each row weighted by its number of tasks. It gives the same per-cohort counts as the policy replay.
+
+We keep raw registry responses and tool identifiers private. The published counts suffice to audit the arithmetic, but readers cannot reconstruct each historical lookup from them. The release documents how to collect a new snapshot. Index changes can affect that sample. Internal checks do not constitute independent peer review.
+
+\section{Deployment \& Enterprise Assessment}
+For a maintainer evaluating a new approval service, begin with two traces of the same request. In the first, keep the approved plan intact. In the second, change only the companion revision while retaining the original receipt. If both requests stop before approval is evaluated, the test tells you nothing about whether the approval service works. Repeat with a reviewed fixture that satisfies the evidence rules.
+
+Record the first reason a job stopped. When a reviewer approves a revised plan, ask what else still blocks the job. Missing integrity evidence calls for a trusted artifact record. Missing publication evidence calls for a verifier or an explicit exception decision. Neither should silently disappear when someone approves a new plan.
+
+At the worker, compare the current plan with the authorization and bind the artifact digest, expected publisher and build context to the same decision. Log any later refusal separately from the initial review so that a team can measure recovery.
+
+\smallskip\noindent\textbf{Author.} Adhitya (nullviper1) maintains the open-source Agent Package Firewall reference engine. Teams can request a custom architectural audit, red-team validation or production deployment through SecureOps AI Studio at \href{https://secureopsai.pages.dev/}{\texttt{secureopsai.pages.dev}}.
+\input{references.tex}
+\end{document}
