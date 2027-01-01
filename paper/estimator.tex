@@ -10,7 +10,11 @@ For the changed-plan condition, every receipt covers the old plan. If all such r
 D = M(EI)-M(EIP)=\sum_{j=1}^{n} E_j I_j(1-P_j).
 \end{equation}
 
-This is a counting identity. The empirical question is how much mass each cohort puts in that cell. A large $D$ means many decisions would already be held by the attestation rule. It does not establish that either policy prevents more malicious installations.
+This is a counting identity, so $D$ cannot be negative. The empirical question is how much mass each cohort puts in that cell.
+
+Rule names list the checks applied: $EI$ requires $E$ and $I$, $EIP$ adds $P$, and a final $A$ adds the receipt check, as in $EIPA$. Open applies no check.
+
+We registered two predictions before the version lookups. H1: $D>0$ in a cohort, against a null of $D=0$. Given the identity, this asks only whether any task has evidence $E$ and $I$ without $P$. H2: under the strict rule, fresh approval alone leaves some legitimate tasks held, against a null of no residual hold. A large $D$ means many decisions would already be held by the attestation rule. It does not establish that either policy prevents more malicious installations.
 
 A fresh receipt for the revised plan has $A_j=1$. The number still held is $n-\sum_j B_j$. For the strict evidence rule this equals $n-M(EIP)$ under the changed-plan premise. This makes the recovery burden a second way to audit the counting, rather than an independent estimate of a security effect.
 

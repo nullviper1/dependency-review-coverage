@@ -3,7 +3,7 @@ message: "Please cite this preprint and the version of the accompanying artifact
 title: "From Hallucinated Dependencies to Verified Execution"
 authors:
   - name: "Adhitya (nullviper1)"
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/nullviper1/dependency-review-coverage"
 license: MIT
 preferred-citation:
@@ -12,5 +12,5 @@ preferred-citation:
   authors:
     - name: "Adhitya (nullviper1)"
   year: 2026
-  url: "https://github.com/nullviper1/dependency-review-coverage/releases/tag/v1.0.0"
+  url: "https://github.com/nullviper1/dependency-review-coverage/releases/tag/v1.0.1"
   notes: "Independent preprint with supporting data and code"

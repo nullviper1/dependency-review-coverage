@@ -6,7 +6,7 @@
 \usepackage[hidelinks]{hyperref}
 \rawinput ../results/numbers.tex
 \newcommand{\rowsfrom}[1]{\rawinput ../results/#1.tex }
-\newcommand{\tighttable}{\centering\footnotesize\setlength{\tabcolsep}{3.7pt}\renewcommand{\arraystretch}{1.12}}
+\newcommand{\tighttable}{\centering\footnotesize\setlength{\tabcolsep}{3.7pt}\renewcommand{\arraystretch}{0.98}}
 \title{\LARGE From Hallucinated Dependencies to Verified Execution\\
 \large Measuring Provenance Enforcement in Autonomous Coding Agents}
 \author{\IEEEauthorblockN{Adhitya (nullviper1)}\IEEEauthorblockA{Independent preprint \quad$\cdot$\quad December 2026}}
@@ -25,7 +25,7 @@ A worker that refuses a changed installation plan may have refused the approved 
 We retrieved exact release metadata on December 27 and 28, 2026 UTC, resuming the same sample after an interruption. All keys matched. One PyPI record lacked a publication time. No dated record placed the package after the source anchor. The future-release condition below is therefore entirely modeled.
 
 \begin{table}[ht]
-\caption{Observed evidence per 500 tasks. Juxtaposition means that all listed checks passed.}\label{tab:coverage}
+\caption{Observed evidence per 500 tasks. Combined letters mean that all listed checks passed.}\label{tab:coverage}
 \tighttable
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
@@ -57,7 +57,7 @@ The predicted positive difference holds in all three lock cohorts. It fails in t
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\begin{tikzpicture}[x=1cm,y=.82cm,font=\footnotesize]
 \draw[line width=.7pt] (0,0)--(8.25,0) (0,-2.5)--(8.25,-2.5);
 \node[anchor=west] at (0,-.3) {\textbf{Record presented}};
 \foreach \x/\h in {4.3/E,5.32/I,6.34/P,7.55/A}{\node at (\x,-.3) {$\h$};}
@@ -163,6 +163,6 @@ Record the first reason a job stopped. When a reviewer approves a revised plan, 
 
 At the worker, compare the current plan with the authorization and bind the artifact digest, expected publisher and build context to the same decision. Log any later refusal separately from the initial review so that a team can measure recovery.
 
-\smallskip\noindent\textbf{Author.} Adhitya (nullviper1) maintains the open-source Agent Package Firewall reference engine. Teams can request a custom architectural audit, red-team validation or production deployment through SecureOps AI Studio at \href{https://secureopsai.pages.dev/}{\texttt{secureopsai.pages.dev}}.
+\smallskip\noindent\textbf{Author.} Adhitya (nullviper1) maintains the open-source Agent Package Firewall, whose receipt verifier this study uses.
 \input{references.tex}
 \end{document}
